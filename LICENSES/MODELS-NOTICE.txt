@@ -21,10 +21,13 @@ Retrieved 2026-10-01 (item 6: 2026-10-04).
    Format:  ONNX as distributed by sherpa-onnx (asr-models release)
    License: MIT (model-silero-vad-LICENSE.txt)
 
-3. Streaming Sortformer v2.1 — speaker segmentation  (sortformer-dynq8.onnx)
+3. Streaming Sortformer v2.1 — speaker segmentation  (sortformer-mmq8.onnx; release models-2026-10-08 carried sortformer-dynq8.onnx)
    Model:   NVIDIA Streaming Sortformer v2.1, 4 speakers (diar_streaming_sortformer_4spk-v2.1)
             https://huggingface.co/nvidia/diar_streaming_sortformer_4spk-v2.1
-   Changes: exported to ONNX and dynamically quantized to 8 bit for Washa (a Derivative Model).
+   Changes: ONNX export of the NVIDIA checkpoint as distributed at https://huggingface.co/Scrybl/diar_streaming_sortformer_4spk-v2.1
+            (NeMo ONNX export, opset 17); the MatMul weights were dynamically quantized to 8 bit for Washa, convolutions are kept
+            in full precision (a Derivative Model). sortformer-dynq8.onnx (release models-2026-10-08) is the same model with the
+            convolutions quantized to 8 bit as well.
    License: NVIDIA Open Model License Agreement (model-sortformer-NVIDIA-Open-Model-License.txt), which requires use consistent
             with NVIDIA's Trustworthy AI terms (model-sortformer-NVIDIA-Trustworthy-AI-terms.txt)
    Notice:  Licensed by NVIDIA Corporation under the NVIDIA Open Model License
